@@ -241,7 +241,10 @@ export const envSchema = z.object({
   // median 1.8s / p90 8s (timeouts). openai/* models (tried: gpt-6-luna,
   // 2026-09-28) 400 on every cascade call: OpenAI strict json_schema needs
   // every key in `required`, and cascadeSchema's index/text are .optional().
-  BROWSE_CASCADE_MODEL: z.string().default("openrouter:google/gemini-2.5-flash"),
+  // 2026-12-10: OpenRouter retired gemini-2.5-flash (404, no provider), so
+  // every default that named it moved to gemini-3.5-flash-lite. The numbers
+  // above were NOT re-measured for it.
+  BROWSE_CASCADE_MODEL: z.string().default("openrouter:google/gemini-3.5-flash-lite"),
   // How /api/browse/step decides (browseStep.ts vs
   // browseStepUltrafast.ts, both in @sideform/browser-agent/policy). "ultrafast" is the jev-ultrafast scheme:
   // rules and current field state in the Jev questions, argmax, text from a
@@ -257,7 +260,7 @@ export const envSchema = z.object({
   // TLS-encrypted, skips CA verification of Aiven's project CA).
   TRACE_DATABASE_URL: z.string().optional(),
   TRACE_RAW_TTL_DAYS: z.coerce.number().default(14),
-  ANALYSIS_MODEL: z.string().default("openrouter:google/gemini-2.5-flash"),
+  ANALYSIS_MODEL: z.string().default("openrouter:google/gemini-3.5-flash-lite"),
   // QA judge (POST /api/browse/judge): decides pass/fail/inconclusive for a
   // finished QA browse run. A helper role resolved through createModel. The
   // value "off" disables the judge (the route answers { disabled: true }).
@@ -267,12 +270,12 @@ export const envSchema = z.object({
     const t = v.trim();
     if (t === "") return undefined;
     return t.toLowerCase() === "off" ? "off" : t;
-  }, z.string().default("openrouter:google/gemini-2.5-flash")),
+  }, z.string().default("openrouter:google/gemini-3.5-flash-lite")),
   // Prompt suggestions (src/ai/prompt-suggestion.ts): a cheap/fast helper
   // role that predicts the user's next chat message for the input's ghost
   // text. Deliberately NOT the chat model — it runs after every agent turn,
   // so it must stay cheap, and it must not follow the composer's model pick.
-  PROMPT_SUGGESTION_MODEL: z.string().default("openrouter:google/gemini-2.5-flash"),
+  PROMPT_SUGGESTION_MODEL: z.string().default("openrouter:google/gemini-3.5-flash-lite"),
   EMBEDDINGS_API_KEY: z.string().optional(),
   EMBEDDINGS_MODEL: z.string().default("text-embedding-004"),
   // --- MCP server (optional) ---
@@ -397,7 +400,7 @@ export const envSchema = z.object({
   // Empty/whitespace = vision is off (src/services/vision.ts's
   // isVisionConfigured). Used both for analyze_image and for describing
   // images/screenshots to a text-only main model.
-  VISION_MODEL: z.string().default("openrouter:google/gemini-2.5-flash"),
+  VISION_MODEL: z.string().default("openrouter:google/gemini-3.5-flash-lite"),
   VISION_MAX_TOKENS: z.coerce.number().default(1200),
   VISION_TIMEOUT_MS: z.coerce.number().default(120_000),
   // --- Product analytics (PostHog, optional) ---

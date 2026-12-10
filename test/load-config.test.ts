@@ -142,8 +142,8 @@ describe("loadConfig", () => {
     const config = loadConfig();
     expect(config.TRACE_DATABASE_URL).toBeUndefined();
     expect(config.TRACE_RAW_TTL_DAYS).toBe(14);
-    expect(config.ANALYSIS_MODEL).toBe("openrouter:google/gemini-2.5-flash");
-    expect(config.QA_JUDGE_MODEL).toBe("openrouter:google/gemini-2.5-flash");
+    expect(config.ANALYSIS_MODEL).toBe("openrouter:google/gemini-3.5-flash-lite");
+    expect(config.QA_JUDGE_MODEL).toBe("openrouter:google/gemini-3.5-flash-lite");
     expect(config.EMBEDDINGS_MODEL).toBe("text-embedding-004");
 
     process.env = {
@@ -454,8 +454,8 @@ describe("QA_JUDGE_MODEL normalization", () => {
   it.each([
     ["OFF", "off"],
     [" Off ", "off"],
-    ["", "openrouter:google/gemini-2.5-flash"],
-    ["  ", "openrouter:google/gemini-2.5-flash"],
+    ["", "openrouter:google/gemini-3.5-flash-lite"],
+    ["  ", "openrouter:google/gemini-3.5-flash-lite"],
     [" openrouter:x/y ", "openrouter:x/y"],
   ])("%j -> %j", (input, expected) => {
     expect(model.parse(input)).toBe(expected);
