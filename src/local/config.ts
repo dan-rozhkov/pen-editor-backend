@@ -34,6 +34,7 @@ export function loadLocalConfig(env: Record<string, string | undefined> = proces
     // MCP_AUTH_TOKEN, EMBEDDINGS_API_KEY, MOBBIN_*, CORS_ALLOWED_ORIGINS, APP_ORIGIN.)
     VISION_MODEL: "",
     QA_JUDGE_MODEL: "off",
+    BROWSE_COMMIT_CHECK_MODE: "off",
     SKILL_ROUTING_MODE: "off",
     IMAGE_RELEVANCE_MODE: "off",
     // Memory is on, stored in a file on the user's device (agent-memory.json

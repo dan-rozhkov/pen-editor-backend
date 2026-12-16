@@ -55,6 +55,8 @@ export function makeConfig(overrides: Partial<Config> = {}): Config {
     TRACE_RAW_TTL_DAYS: 14,
     ANALYSIS_MODEL: "openrouter:google/gemini-2.5-flash",
     QA_JUDGE_MODEL: "openrouter:google/gemini-2.5-flash",
+    BROWSE_COMMIT_CHECK_MODE: "off",
+    BROWSE_COMMIT_CHECK_MODEL: envSchema.shape.BROWSE_COMMIT_CHECK_MODEL.parse(undefined),
     EMBEDDINGS_API_KEY: undefined,
     EMBEDDINGS_MODEL: "text-embedding-004",
     MCP_AUTH_TOKEN: undefined,

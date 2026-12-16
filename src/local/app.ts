@@ -9,6 +9,7 @@ import { browseStepRoutes } from "../routes/browseStep.js";
 import { browseLocateRoutes } from "../routes/browseLocate.js";
 import { browsePlanRoutes } from "../routes/browsePlan.js";
 import { browseJudgeRoutes } from "../routes/browseJudge.js";
+import { browseCommitCheckRoutes } from "../routes/browseCommitCheck.js";
 import { buildDefaultLogger, createErrorHandler } from "../lib/httpDefaults.js";
 import type { AgentRetryPolicy } from "../ai/retry.js";
 import type { MemoryStore } from "../ai/memory/store.js";
@@ -106,6 +107,7 @@ export async function buildLocalApp(
   await browseLocateRoutes(app, config);
   await browsePlanRoutes(app, config);
   await browseJudgeRoutes(app, config);
+  await browseCommitCheckRoutes(app, config);
 
   // No server models at all (see src/local/config.ts).
   app.get("/api/models", async () => ({

@@ -271,6 +271,16 @@ export const envSchema = z.object({
     if (t === "") return undefined;
     return t.toLowerCase() === "off" ? "off" : t;
   }, z.string().default("openrouter:google/gemini-3.5-flash-lite")),
+  // Irreversible-click check of browse_act (POST /api/browse/commit-check,
+  // src/routes/browseCommitCheck.ts). "off": no model call, the route answers
+  // { disabled: true }. "shadow": the decision goes to the log only; it never
+  // blocks a click. There is no enforcing mode yet, on purpose: the threshold
+  // has to come from real clicks first.
+  BROWSE_COMMIT_CHECK_MODE: z.enum(["off", "shadow"]).default("off"),
+  // Its own decision model, so that a change here does not move TYPESAFE_MODEL
+  // (taste check, skill routing, image relevance). `google/...` and
+  // `openai/...` go to OpenRouter; `jev-...` needs TYPESAFE_API_KEY.
+  BROWSE_COMMIT_CHECK_MODEL: z.string().default("google/gemini-decision-2"),
   // Prompt suggestions (src/ai/prompt-suggestion.ts): a cheap/fast helper
   // role that predicts the user's next chat message for the input's ghost
   // text. Deliberately NOT the chat model — it runs after every agent turn,
