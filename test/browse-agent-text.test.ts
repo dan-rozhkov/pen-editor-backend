@@ -12,6 +12,8 @@ import golden from "./fixtures/browse-agent-text.golden.json" with { type: "json
 // browse prompt text and tool definitions moved to @sideform/browser-agent/agent.
 // The package, fed Pen Editor's slots (src/ai/browseToolText.ts), must give
 // those strings back byte for byte: a changed byte here is a prompt-cache break.
+// Updated on purpose for package 0.5.2: the two subagent prompts gained the stop rule
+// (package 0.5.1, A/B in its src/agent/prompt.ts).
 
 describe("browse prompts: byte identity with the pre-package text", () => {
   it("MANUAL_BROWSER_GUIDANCE", () => {
