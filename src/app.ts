@@ -31,6 +31,7 @@ import { browseStepRoutes } from "./routes/browseStep.js";
 import { browseLocateRoutes } from "./routes/browseLocate.js";
 import { browsePlanRoutes } from "./routes/browsePlan.js";
 import { browseJudgeRoutes } from "./routes/browseJudge.js";
+import { browseCommitCheckRoutes } from "./routes/browseCommitCheck.js";
 import { browseTraceRoutes } from "./routes/browseTraces.js";
 import { tasteCheckRoutes } from "./routes/tasteCheck.js";
 import { showcaseRoutes } from "./routes/showcase.js";
@@ -399,6 +400,7 @@ export async function buildApp(
   await browseLocateRoutes(app, config);
   await browsePlanRoutes(app, config);
   await browseJudgeRoutes(app, config);
+  await browseCommitCheckRoutes(app, config);
   await browseTraceRoutes(app, config);
   await tasteCheckRoutes(app, config);
   await repoRoutes(app, config);
